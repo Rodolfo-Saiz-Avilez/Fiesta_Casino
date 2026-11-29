@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101311">
+    <title>Estas Invitado</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- PANTALLA DE BIENVENIDA -->
+    <section class="welcome" id="welcome">
+        <div class="welcome-frame">
+            <p class="eyebrow">ESTAS INVITADO AL</p>
+            <div class="welcome-symbols">♠ ♦ ♣ ♥</div>
+            <h1>VEGAS<br><span>ROYALE</span></h1>
+            <div class="gold-line"></div>
+            <p class="welcome-subtitle">UNA NOCHE DE SUERTE & GLAMOUR</p>
+            <p class="welcome-copy">Una noche especial merece una entrada espectacular.</p>
+            <button class="main-button" id="enterButton">
+                <span>ENTRAR AL CASINO</span>
+                <span class="button-arrow">→</span>
+            </button>
+            <p class="welcome-footer">HAZ TUS APUESTAS · DISFRUTA LA NOCHE</p>
+        </div>
+        <div class="welcome-corner corner-one">♠</div>
+        <div class="welcome-corner corner-two">♦</div>
+    </section>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="mainContent" class="hidden">
+
+        <header class="topbar">
+            <span>♠ VEGAS ROYALE</span>
+            <span class="topbar-date">16 · 12 · 2026</span>
+        </header>
+
+        <!-- HERO -->
+        <section class="hero section">
+            <div class="casino-lights">
+                <span>✦</span><span>✧</span><span>✦</span>
+                <span>✧</span><span>✦</span>
+            </div>
+
+            <p class="eyebrow">WELCOME TO THE PARTY</p>
+
+            <div class="hero-chips">
+                <span class="chip chip-red">♠</span>
+                <span class="chip chip-green">★</span>
+                <span class="chip chip-gold">♦</span>
+            </div>
+
+            <div class="hero-symbol">♠</div>
+
+            <h2>CUMPLE<br><span>NATY</span></h2>
+            <div class="gold-line"></div>
+
+            <p class="hero-subtitle">EDICION CUMPLEAÑOS</p>
+            <h3 class="birthday-name">LA CUMPLEAÑERA</h3>
+
+            <p class="hero-copy">
+                Las luces están encendidas.<br>
+                Las cartas están sobre la mesa.<br>
+                ¡La noche está por comenzar!
+            </p>
+
+            <div class="casino-table-decoration">
+                <span>♠</span><span>♥</span><span>♦</span><span>♣</span>
+            </div>
+
+            <div class="playing-cards" aria-hidden="true">
+                <div class="playing-card red-card">A<br>♥</div>
+                <div class="playing-card black-card">K<br>♠</div>
+                <div class="playing-card red-card">Q<br>♦</div>
+            </div>
+
+            <p class="hero-date">MIÉRCOLES 16 DE DICIEMBRE · 22:00 HRS</p>
+        </section>
+
+        <!-- RULETA -->
+        <section class="roulette-section section">
+            <p class="eyebrow">HAZ TU APUESTA</p>
+            <h2>LA RULETA</h2>
+            <p class="section-description">
+                La suerte está echada... ¿qué número te acompañará esta noche?
+            </p>
+
+            <div class="roulette-wrap">
+                <div class="roulette-pointer">▼</div>
+                <div class="roulette-wheel" id="rouletteWheel">
+                    <div class="roulette-center">🍸</div>
+                </div>
+            </div>
+
+            <button class="main-button" id="spinButton">GIRAR RULETA</button>
+            <p class="roulette-result" id="rouletteResult" aria-live="polite">
+                ¡Descubre tu suerte!
+            </p>
+        </section>
+
+        <!-- TRAGAMONEDAS -->
+        <section class="slot-section section">
+            <p class="eyebrow">TRY YOUR LUCK</p>
+            <div class="slot-decor">♠ ♦ ♣ ♥</div>
+            <h2>LUCKY SEVEN</h2>
+            <p class="section-description">
+                Una jugada, tres sietes y toda la suerte del casino.
+            </p>
+
+            <div class="slot-machine">
+                <div class="slot-top">★ JACKPOT ★</div>
+
+                <div class="slot-screen">
+                    <div class="slot-window">
+                        <span class="slot-number">7</span>
+                        <span class="slot-number">7</span>
+                        <span class="slot-number">7</span>
+                    </div>
+                </div>
+
+                <div class="slot-lights">
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                    <span></span><span></span><span></span>
+                </div>
+
+                <button id="slotButton" class="slot-lever-button">
+                    <span class="lever-icon">↻</span>
+                    <span>JUGAR</span>
+                </button>
+
+                <div class="slot-result" id="slotResult" aria-live="polite">
+                    ¡PRUEBA TU SUERTE!
+                </div>
+                <div class="slot-bottom">777 · LUCKY SEVEN · 777</div>
+            </div>
+
+            <p class="slot-disclaimer">
+                Aquí todos tienen suerte. ¡El jackpot está asegurado!
+            </p>
+        </section>
+
+        <!-- DETALLES -->
+        <section class="details-section section">
+            <p class="eyebrow">SAVE THE DATE</p>
+            <h2>LA GRAN NOCHE</h2>
+            <p class="section-description">
+                Una noche para celebrar, brindar y crear recuerdos.
+            </p>
+
+            <div class="details-grid">
+                <article class="detail-card">
+                    <span class="detail-icon">📅</span>
+                    <p class="detail-label">FECHA</p>
+                    <h3>16 DICIEMBRE</h3>
+                    <p>Miércoles · 2026</p>
+                </article>
+
+                <article class="detail-card">
+                    <span class="detail-icon">🕙</span>
+                    <p class="detail-label">HORA</p>
+                    <h3>22:00 HRS</h3>
+                    <p>¡No llegues tarde!</p>
+                </article>
+
+                <article class="detail-card detail-wide">
+                    <span class="detail-icon">📍</span>
+                    <p class="detail-label">LUGAR</p>
+                    <h3>LA UBICACIÓN</h3>
+                    <p>La dirección será compartida próximamente.</p>
+                    <button class="outline-button" id="mapsButton">VER UBICACIÓN</button>
+                </article>
+            </div>
+
+            <button class="main-button calendar-button" id="calendarButton">
+                <span>AGREGAR A MI CALENDARIO</span>
+            </button>
+        </section>
+
+        <!-- DRESS CODE -->
+        <section class="dress-section section">
+            <p class="eyebrow">DRESS TO IMPRESS</p>
+            <h2>EL ESTILO DE LA NOCHE</h2>
+            <div class="dress-icon">♛</div>
+            <h3>ELEGANTE / MAFIOSO</h3>
+            <p>
+                Saca tu mejor outfit, viste con elegancia y prepárate
+                para entrar como toda una estrella de Las Vegas.
+            </p>
+            <div class="dress-tags">
+                <span>TRAJES</span>
+                <span>VESTIDOS</span>
+                <span>GLAMOUR</span>
+                <span>ACTITUD</span>
+            </div>
+        </section>
+
+        <!-- EXPERIENCIA -->
+        <section class="experience-section section">
+            <p class="eyebrow">THE HOUSE RULES</p>
+            <h2>REGLAS DE LA CASA</h2>
+
+            <div class="rule-card">
+                <span class="rule-icon">🥂</span>
+                <div>
+                    <h3>BRINDIS DE LA NOCHE</h3>
+                    <p>
+                        Habrá bebidas alcohólicas limitadas disponibles.
+                        Si quieres, puedes traer una bebida para compartir o disfrutar.
+                    </p>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <span class="rule-icon">♟</span>
+                <div>
+                    <h3>INVITADO EXTRA</h3>
+                    <p>
+                        Puedes solicitar un acompañante adicional,
+                        siempre sujeto a la autorización de la cumpleañera.
+                    </p>
+                </div>
+            </div>
+
+            <div class="rule-card">
+                <span class="rule-icon">🎉</span>
+                <div>
+                    <h3>LA REGLA MÁS IMPORTANTE</h3>
+                    <p>
+                        Ven con ganas de celebrar. ¡La buena energía
+                        y las ganas de pasarlo bien son obligatorias!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGALOS -->
+        <section class="gifts-section section">
+            <p class="eyebrow">A LITTLE SOMETHING</p>
+            <h2>¿QUÉ LE GUSTARÍA?</h2>
+            <p class="section-description">
+                Si quieres tener un detalle especial, aquí van algunas pistas.
+            </p>
+
+            <div class="gift-grid">
+                <article class="gift-card">
+                    <div class="gift-emoji">🖤</div>
+                    <h3>KUROMI</h3>
+                    <p>Detalles y cositas de su personaje favorito.</p>
+                </article>
+
+                <article class="gift-card">
+                    <div class="gift-emoji">🎀</div>
+                    <h3>HELLO KITTY</h3>
+                    <p>Un clásico que siempre saca una sonrisa.</p>
+                </article>
+
+                <article class="gift-card">
+                    <div class="gift-emoji">♠</div>
+                    <h3>ALICIA EN EL PAIS DE LAS MARAVILLAS</h3>
+                    <p>Objetos originales, curiosos y excéntricos.</p>
+                </article>
+            </div>
+
+            <p class="gift-note">
+                ¿No sabes qué elegir? Puedes consultar con su <a href="https://wa.me/56928551832?text=Hola!%20%F0%9F%98%81%20Fui%20Invitad%40%20a%20la%20fiesta%20de%20Naty%2C%20me%20ayudas%20con%20ideas%20para%20su%20regalo%20porfavor%F0%9F%8E%81">pololo</a>
+            </p>
+        </section>
+
+        <!-- RSVP -->
+        <section class="rsvp-section section">
+            <p class="eyebrow">YOUR PRESENCE IS THE PRIZE</p>
+            <h2>¿CONTAMOS CONTIGO?</h2>
+            <p>
+                Confirma tu asistencia y prepárate para una noche inolvidable.
+            </p>
+            <button class="main-button" id="rsvpButton">
+                CONFIRMAR ASISTENCIA
+            </button>
+            <p class="rsvp-small">Recuerda: los acompañantes extra requieren autorización.</p>
+        </section>
+
+        <!-- CIERRE -->
+        <footer class="footer">
+            <div class="footer-symbols">♠ ♦ ♣ ♥</div>
+            <h2>CUMPLEAÑOS DE NATY</h2>
+            <p>LA NOCHE ES TUYA</p>
+            <div class="gold-line"></div>
+            <p class="footer-small">NOS VEMOS EN LA MESA</p>
+        </footer>
+
+    </main>
+
+    <!-- DECORACIONES Y MÚSICA -->
+    <div class="casino-decoration decoration-left" aria-hidden="true">♠</div>
+    <div class="casino-decoration decoration-right" aria-hidden="true">♦</div>
+
+    <button class="music-button" id="musicButton" aria-label="Reproducir música">
+        <span id="musicIcon">♫</span>
+    </button>
+
+    <audio id="backgroundMusic" loop preload="none">
+        <source src="assets/Flo Rida - Right Round (feat. Ke$ha).mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>

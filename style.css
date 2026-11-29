@@ -1,0 +1,961 @@
+
+:root {
+    --black: #101311;
+    --dark: #14221C;
+    --green: #0B392E;
+    --green-light: #176044;
+    --wine: #641F32;
+    --wine-light: #8D3047;
+    --gold: #D6AD59;
+    --gold-light: #F5DFA6;
+    --cream: #F7F0E4;
+    --muted: #C3BBAE;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+        radial-gradient(ellipse at 50% 10%, #24543b 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 70%, #641f3240, transparent 40%),
+        var(--black);
+    color: var(--cream);
+    font-family: "Montserrat", sans-serif;
+    text-align: center;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.eyebrow {
+    color: var(--gold-light);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .3em;
+    text-transform: uppercase;
+}
+
+.gold-line {
+    width: 100px;
+    height: 2px;
+    margin: 22px auto;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    box-shadow: 0 0 12px #d6ad5960;
+}
+
+.main-button,
+.outline-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 14px 24px;
+    border: 1px solid var(--gold-light);
+    border-radius: 3px;
+    background: linear-gradient(135deg, #e4c47e, #a87832);
+    color: #21170f;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-decoration: none;
+    transition: transform .25s, filter .25s, box-shadow .25s;
+}
+
+.main-button:hover,
+.outline-button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+    box-shadow: 0 8px 25px #d6ad5930;
+}
+
+.outline-button {
+    margin-top: 15px;
+    background: transparent;
+    color: var(--gold-light);
+}
+
+.section {
+    position: relative;
+    padding: 85px 22px;
+    overflow: hidden;
+}
+
+.section h2,
+.roulette-section h2,
+.slot-section h2,
+.details-section h2,
+.experience-section h2,
+.gifts-section h2,
+.rsvp-section h2 {
+    margin: 15px 0;
+    color: var(--cream);
+    font-family: "Cinzel", serif;
+    font-size: clamp(1.8rem, 7vw, 2.8rem);
+    font-weight: 700;
+    letter-spacing: .08em;
+}
+
+.section-description {
+    max-width: 520px;
+    margin: 0 auto;
+    color: #d3c8b8;
+    font-size: .88rem;
+    line-height: 1.8;
+}
+
+/* WELCOME */
+
+.welcome {
+    position: fixed;
+    z-index: 20;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 25px;
+    overflow: auto;
+    background:
+        radial-gradient(circle at 50% 50%, #24543b, transparent 55%),
+        linear-gradient(145deg, #101311, #321722);
+    transition: opacity .8s ease, visibility .8s ease;
+}
+
+.welcome.hide-welcome {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.welcome-frame {
+    width: min(100%, 480px);
+    padding: 45px 25px;
+    border: 2px solid var(--gold);
+    outline: 1px solid #d6ad5960;
+    outline-offset: 8px;
+    background: linear-gradient(145deg, #153c2e, #101311 70%);
+    box-shadow: 0 0 45px #d6ad5925, 0 20px 60px #0008;
+}
+
+.welcome-symbols,
+.footer-symbols {
+    margin: 22px 0;
+    color: var(--gold);
+    font-size: 1.35rem;
+    letter-spacing: .55em;
+}
+
+.welcome h1 {
+    margin: 15px 0;
+    color: var(--cream);
+    font-family: "Cinzel", serif;
+    font-size: clamp(3rem, 14vw, 5.5rem);
+    line-height: .95;
+    letter-spacing: .04em;
+}
+
+.welcome h1 span {
+    color: var(--gold);
+}
+
+.welcome-subtitle {
+    color: var(--gold-light);
+    font-size: .7rem;
+    letter-spacing: .22em;
+}
+
+.welcome-copy {
+    margin: 25px auto;
+    color: var(--muted);
+    font-size: .85rem;
+    line-height: 1.8;
+}
+
+.welcome .main-button {
+    width: 100%;
+    margin: 10px 0 20px;
+}
+
+.button-arrow {
+    font-size: 1.2rem;
+}
+
+.welcome-footer {
+    color: #9f927f;
+    font-size: .55rem;
+    letter-spacing: .2em;
+}
+
+.welcome-corner {
+    position: absolute;
+    color: var(--gold);
+    opacity: .13;
+    font-size: 9rem;
+    pointer-events: none;
+}
+
+.corner-one {
+    top: 4%;
+    left: -25px;
+}
+
+.corner-two {
+    right: -25px;
+    bottom: 4%;
+}
+
+/* HEADER */
+
+.topbar {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 22px;
+    background: var(--green);
+    border-bottom: 1px solid #d6ad5960;
+    color: var(--gold-light);
+    font-family: "Cinzel", serif;
+    font-size: .68rem;
+    letter-spacing: .12em;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 700px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background:
+        radial-gradient(ellipse at center, #17453280, transparent 65%),
+        linear-gradient(180deg, #101311, #14221c);
+}
+
+.casino-lights {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 15px 0 25px;
+    color: var(--gold);
+    font-size: 1.4rem;
+    text-shadow: 0 0 15px var(--gold);
+}
+
+.hero-chips {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin: 18px 0;
+}
+
+.chip {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    place-items: center;
+    border: 4px dashed var(--gold-light);
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px #0008;
+    font-size: 1.4rem;
+}
+
+.chip-red {
+    background: var(--wine);
+}
+
+.chip-green {
+    background: var(--green-light);
+}
+
+.chip-gold {
+    background: #a77b31;
+}
+
+.hero-symbol {
+    margin: 10px 0 0;
+    color: var(--gold);
+    font-size: 2rem;
+    text-shadow: 0 0 25px #d6ad5960;
+}
+
+.hero h2 {
+    margin: 8px 0;
+    font-family: "Cinzel", serif;
+    font-size: clamp(3.5rem, 15vw, 6.5rem);
+    line-height: .9;
+    letter-spacing: .04em;
+}
+
+.hero h2 span {
+    color: var(--gold);
+}
+
+.hero-subtitle {
+    color: var(--gold-light);
+    font-size: .7rem;
+    letter-spacing: .3em;
+}
+
+.birthday-name {
+    margin-top: 25px;
+    color: var(--cream);
+    font-family: "Cinzel", serif;
+    font-size: clamp(1.1rem, 5vw, 1.7rem);
+    letter-spacing: .12em;
+}
+
+.hero-copy {
+    margin-top: 20px;
+    color: #d3c8b8;
+    font-size: .9rem;
+    line-height: 1.9;
+}
+
+.casino-table-decoration {
+    display: flex;
+    gap: 25px;
+    margin: 30px 0 10px;
+    color: var(--gold);
+    font-size: 1.5rem;
+}
+
+.casino-table-decoration span:nth-child(even) {
+    color: #c54c62;
+}
+
+.playing-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 18px 0;
+}
+
+.playing-card {
+    width: 54px;
+    height: 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0 -5px;
+    border: 1px solid #d6c7a9;
+    border-radius: 5px;
+    background: #f7f0e4;
+    box-shadow: 0 5px 15px #0008;
+    font-family: "Cinzel", serif;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.red-card {
+    color: #a72b40;
+    transform: rotate(-10deg);
+}
+
+.black-card {
+    z-index: 1;
+    color: #151515;
+    transform: translateY(-8px);
+}
+
+.playing-card:last-child {
+    transform: rotate(10deg);
+}
+
+.hero-date {
+    margin-top: 25px;
+    color: var(--gold-light);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+}
+
+/* RULETTE */
+
+.roulette-section {
+    padding: 85px 20px;
+    border-top: 1px solid #d6ad5940;
+    border-bottom: 1px solid #d6ad5940;
+    background: radial-gradient(ellipse at center, #17533b, #0b241c 70%);
+}
+
+.roulette-wrap {
+    position: relative;
+    width: min(75vw, 300px);
+    aspect-ratio: 1;
+    margin: 40px auto 30px;
+}
+
+.roulette-pointer {
+    position: absolute;
+    z-index: 2;
+    top: -17px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold-light);
+    font-size: 2rem;
+    text-shadow: 0 3px 5px #000;
+}
+
+.roulette-wheel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 8px solid #9e7839;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #d6ad59 0 8%, transparent 8.5%),
+        repeating-conic-gradient(
+            from -9deg,
+            #9d2438 0deg 15deg,
+            #123e2d 15deg 30deg,
+            #101311 30deg 30.5deg
+        );
+    box-shadow: 0 0 0 5px #302014, 0 15px 35px #0009, inset 0 0 20px #000;
+    transition: transform 4s cubic-bezier(.12,.72,.12,1);
+}
+
+.roulette-wheel::before {
+    content: "";
+    position: absolute;
+    inset: 13%;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+}
+
+.roulette-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: 65px;
+    height: 65px;
+    place-items: center;
+    transform: translate(-50%, -50%);
+    border: 4px solid var(--gold-light);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #e4c47e, #a87832);
+    color: var(--wine);
+    font-size: 2rem;
+}
+
+.roulette-result {
+    min-height: 30px;
+    margin-top: 22px;
+    color: var(--gold-light);
+    font-family: "Cinzel", serif;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* SLOT MACHINE */
+
+.slot-section {
+    max-width: none;
+    border-top: 1px solid #d6ad5940;
+    border-bottom: 1px solid #d6ad5940;
+    background: radial-gradient(ellipse at center, #27543b, #10231b 75%);
+}
+
+.slot-decor {
+    margin-bottom: 15px;
+    color: var(--gold);
+    font-size: 1.3rem;
+    letter-spacing: .7em;
+}
+
+.slot-machine {
+    position: relative;
+    width: min(100%, 340px);
+    margin: 35px auto 20px;
+    padding: 22px 20px 25px;
+    border: 5px solid #9d722f;
+    border-radius: 35px 35px 18px 18px;
+    background: linear-gradient(145deg, #9a263c, #4b1426 60%, #280f1a);
+    box-shadow: 0 20px 50px #0009, inset 0 0 20px #f5dfa622, 0 0 30px #d6ad5930;
+}
+
+.slot-top {
+    margin: -2px 0 20px;
+    padding: 12px;
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    background: #1c1214;
+    color: var(--gold-light);
+    font-family: "Cinzel", serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-shadow: 0 0 12px var(--gold-light);
+    box-shadow: 0 0 20px #d6ad5940;
+}
+
+.slot-screen {
+    padding: 12px;
+    border: 5px solid #b88b42;
+    border-radius: 12px;
+    background: #080c09;
+    box-shadow: inset 0 0 25px #000;
+}
+
+.slot-window {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.slot-number {
+    display: grid;
+    aspect-ratio: 1 / 1.15;
+    place-items: center;
+    border-radius: 7px;
+    background: linear-gradient(145deg, #fff8e8, #d8c9a8);
+    color: #9d263b;
+    font-family: "Cinzel", serif;
+    font-size: clamp(3rem, 14vw, 5rem);
+    font-weight: 800;
+    text-shadow: 0 2px 1px #fff;
+    box-shadow: inset 0 0 12px #a58b5c;
+}
+
+.slot-lights {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+}
+
+.slot-lights span {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--gold-light);
+    box-shadow: 0 0 12px var(--gold);
+    animation: slotLight 1s infinite alternate;
+}
+
+.slot-lights span:nth-child(even) {
+    animation-delay: .5s;
+}
+
+@keyframes slotLight {
+    from { opacity: .35; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1.15); }
+}
+
+.slot-lever-button {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border: 2px solid var(--gold-light);
+    border-radius: 8px;
+    background: linear-gradient(135deg, #e2bd70, #a87832);
+    color: #241711;
+    font-weight: 800;
+    letter-spacing: .2em;
+    box-shadow: 0 5px 15px #0006;
+    transition: .2s;
+}
+
+.slot-lever-button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.12);
+}
+
+.slot-lever-button:disabled {
+    opacity: .7;
+    cursor: wait;
+}
+
+.lever-icon {
+    font-size: 1.5rem;
+}
+
+.slot-result {
+    min-height: 30px;
+    margin-top: 22px;
+    color: var(--gold-light);
+    font-family: "Cinzel", serif;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-shadow: 0 0 12px #d6ad5960;
+}
+
+.slot-result.winner {
+    color: #fff2b8;
+    animation: jackpot .5s ease-in-out 3;
+}
+
+@keyframes jackpot {
+    50% { transform: scale(1.12); text-shadow: 0 0 25px var(--gold); }
+}
+
+.slot-bottom {
+    margin-top: 20px;
+    color: var(--gold-light);
+    font-family: "Cinzel", serif;
+    font-size: .7rem;
+    letter-spacing: .16em;
+}
+
+.slot-disclaimer {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: .75rem;
+    font-style: italic;
+}
+
+/* EVENT DETAILS */
+
+.details-section {
+    background: radial-gradient(ellipse at top, #174532, #101311 75%);
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 650px;
+    margin: 40px auto 25px;
+}
+
+.detail-card {
+    padding: 25px 15px;
+    border: 1px solid #d6ad5960;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #173e30, #14221c);
+    box-shadow: 0 12px 25px #0003;
+}
+
+.detail-wide {
+    grid-column: 1 / -1;
+}
+
+.detail-icon {
+    font-size: 1.8rem;
+}
+
+.detail-label {
+    margin: 12px 0 8px;
+    color: var(--gold);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+}
+
+.detail-card h3 {
+    color: var(--cream);
+    font-family: "Cinzel", serif;
+    font-size: 1.05rem;
+}
+
+.detail-card p:last-of-type {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: .8rem;
+    line-height: 1.6;
+}
+
+.calendar-button {
+    margin-top: 10px;
+}
+
+/* DRESS CODE */
+
+.dress-section {
+    padding: 85px 25px;
+    background: linear-gradient(145deg, #641f32, #28151c);
+}
+
+.dress-icon {
+    margin: 25px 0;
+    color: var(--gold);
+    font-size: 4rem;
+    text-shadow: 0 0 20px #d6ad5940;
+}
+
+.dress-section h3 {
+    color: var(--gold-light);
+    font-family: "Cinzel", serif;
+    font-size: 1.4rem;
+    letter-spacing: .12em;
+}
+
+.dress-section > p:not(.eyebrow) {
+    max-width: 500px;
+    margin: 20px auto;
+    color: #e2d4d0;
+    font-size: .9rem;
+    line-height: 1.8;
+}
+
+.dress-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 25px;
+}
+
+.dress-tags span {
+    padding: 9px 13px;
+    border: 1px solid #d6ad5980;
+    color: var(--gold-light);
+    font-size: .62rem;
+    letter-spacing: .12em;
+}
+
+/* HOUSE RULES */
+
+.experience-section {
+    background: radial-gradient(ellipse at center, #174532, #101311 75%);
+}
+
+.rule-card {
+    display: flex;
+    max-width: 600px;
+    gap: 18px;
+    align-items: flex-start;
+    margin: 25px auto;
+    padding: 22px 5px;
+    border-bottom: 1px solid #d6ad5940;
+    text-align: left;
+}
+
+.rule-icon {
+    font-size: 2rem;
+}
+
+.rule-card h3 {
+    margin-bottom: 8px;
+    color: var(--gold-light);
+    font-family: "Cinzel", serif;
+    font-size: .95rem;
+    letter-spacing: .06em;
+}
+
+.rule-card p {
+    color: #d3c8b8;
+    font-size: .83rem;
+    line-height: 1.8;
+}
+
+/* GIFTS */
+
+.gifts-section {
+    background: linear-gradient(145deg, #321722, #151311);
+}
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+    max-width: 800px;
+    margin: 35px auto 20px;
+}
+
+.gift-card {
+    padding: 22px 12px;
+    border: 1px solid #d6ad5960;
+    border-radius: 5px;
+    background: linear-gradient(145deg, #174532, #12261e);
+}
+
+.gift-emoji {
+    margin-bottom: 12px;
+    font-size: 2.2rem;
+}
+
+.gift-card h3 {
+    color: var(--gold-light);
+    font-family: "Cinzel", serif;
+    font-size: .85rem;
+}
+
+.gift-card p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: .75rem;
+    line-height: 1.6;
+}
+
+.gift-note {
+    margin-top: 25px;
+    color: var(--gold-light);
+    font-size: .8rem;
+    font-style: italic;
+}
+
+/* RSVP */
+
+.rsvp-section {
+    padding: 90px 25px;
+    background: radial-gradient(ellipse at center, #27543b, #101311 75%);
+}
+
+.rsvp-section > p:not(.eyebrow) {
+    max-width: 470px;
+    margin: 20px auto;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.8;
+}
+
+.rsvp-small {
+    font-size: .7rem !important;
+}
+
+/* FOOTER */
+
+.footer {
+    padding: 55px 20px;
+    border-top: 1px solid #d6ad5940;
+    background: #0b1712;
+}
+
+.footer h2 {
+    color: var(--gold);
+    font-family: "Cinzel", serif;
+    font-size: 1.7rem;
+    letter-spacing: .15em;
+}
+
+.footer > p {
+    margin-top: 12px;
+    color: var(--gold-light);
+    font-size: .65rem;
+    letter-spacing: .2em;
+}
+
+.footer .gold-line {
+    margin: 25px auto;
+}
+
+.footer .footer-small {
+    color: var(--muted);
+    font-size: .55rem;
+}
+
+/* DECORACIONES Y MÚSICA */
+
+.casino-decoration {
+    position: fixed;
+    z-index: 1;
+    opacity: .12;
+    color: var(--gold);
+    font-size: 8rem;
+    pointer-events: none;
+}
+
+.decoration-left {
+    top: 30%;
+    left: -40px;
+    transform: rotate(-20deg);
+}
+
+.decoration-right {
+    top: 65%;
+    right: -40px;
+    transform: rotate(20deg);
+}
+
+.music-button {
+    position: fixed;
+    z-index: 15;
+    right: 20px;
+    bottom: 20px;
+    display: grid;
+    width: 48px;
+    height: 48px;
+    place-items: center;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    background: var(--wine);
+    color: var(--gold-light);
+    font-size: 1.4rem;
+    box-shadow: 0 5px 18px #0008;
+    transition: transform .2s;
+}
+
+.music-button:hover {
+    transform: scale(1.08);
+}
+
+.music-button.playing span {
+    animation: musicPulse 1s infinite alternate;
+}
+
+@keyframes musicPulse {
+    to { transform: scale(1.25) rotate(12deg); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .section {
+        padding: 70px 18px;
+    }
+
+    .hero {
+        min-height: 650px;
+    }
+
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-wide {
+        grid-column: auto;
+    }
+
+    .gift-grid {
+        grid-template-columns: 1fr;
+        max-width: 360px;
+    }
+
+    .gift-card {
+        padding: 22px;
+    }
+
+    .topbar {
+        font-size: .58rem;
+    }
+
+    .casino-decoration {
+        font-size: 5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
