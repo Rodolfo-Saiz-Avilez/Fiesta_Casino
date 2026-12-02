@@ -7,7 +7,7 @@ const CONFIG = {
     nombre: "Cumple de Naty",
 
     // Completar cuando tengas los enlaces definitivos.
-    mapsUrl: "",
+    mapsUrl: "https://maps.app.goo.gl/mSw7CNjaHkSzhNGD8",
     rsvpUrl: "https://wa.me/56984510744?text=Quiero%20confirmar%20mi%20asistencia%20a%20tu%20cumplea%C3%B1os%F0%9F%8E%B0",
 
     // 16 de diciembre de 2026 a las 22:00
