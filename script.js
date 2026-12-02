@@ -4,7 +4,7 @@
 ===================================== */
 
 const CONFIG = {
-    nombre: "LA CUMPLEAÑERA",
+    nombre: "Cumple de Naty",
 
     // Completar cuando tengas los enlaces definitivos.
     mapsUrl: "",
@@ -12,8 +12,8 @@ const CONFIG = {
 
     // 16 de diciembre de 2026 a las 22:00
     // Final provisional: 17 de diciembre a la 01:00.
-    calendarStart: "20261217T010000Z",
-    calendarEnd: "20261217T040000Z"
+    calendarStart: "20261213T010000Z",
+    calendarEnd: "20261213T040000Z"
 };
 
 
